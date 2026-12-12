@@ -18,7 +18,7 @@ const SignUp = lazy(() => import("./pages/SignUp"));
 const Home = lazy(() => import("./pages/Home"));
 const HomePageLayout = lazy(() => import("./layout/HomePageLayout"));
 const CreateRoomModal = lazy(() => import("./components/CreateRoomModal"));
-const ChatLayout = lazy(() => import("./Layout/ChatLayout"));
+const ChatLayout = lazy(() => import("./layout/ChatLayout"));
 const Profile = lazy(() => import("./components/Profile"));
 const ResetPassword = lazy(() => import("./components/ResetPassword"));
 const ForgotPassword = lazy(() => import("./components/ForgotPassword"));
