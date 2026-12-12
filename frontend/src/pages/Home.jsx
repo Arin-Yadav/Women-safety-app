@@ -11,7 +11,6 @@ import {
   MapPin,
   Phone,
   TriangleAlert,
-  UsersRound,
   Volume2,
 } from "lucide-react";
 
