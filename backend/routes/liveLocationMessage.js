@@ -41,8 +41,7 @@ router.post("/sos", async (req, res) => {
   .map((member) => member.email)
   .filter(Boolean);
 
-const emergencyEmails =
-  room.emergencyEmails?.map((item) => item.email).filter(Boolean) || [];
+const emergencyEmails = room.emergencyEmails?.map((item) => item.email).filter(Boolean) || [];
 
 const emails = [...new Set([...registeredEmails, ...emergencyEmails])];
 

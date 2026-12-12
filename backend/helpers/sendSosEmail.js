@@ -14,7 +14,7 @@ export const sendSosEmail = async ({ to, senderName, lat, lng }) => {
   await transporter.sendMail({
     from: `"Suraksha SOS" <${process.env.EMAIL_USER}>`,
     to,
-    subject: "🚨 Emergency SOS Alert - Location Shared",
+    subject: "Emergency SOS Alert - Location Shared",
     html: `
       <div style="font-family: Arial, sans-serif; padding: 20px;">
         <h2 style="color: #dc2626;">🚨 Emergency SOS Alert</h2>
