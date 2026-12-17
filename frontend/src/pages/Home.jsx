@@ -13,6 +13,7 @@ import {
   TriangleAlert,
   Volume2,
 } from "lucide-react";
+import { toast } from "react-toastify";
 
 const Home = () => {
   const [sosState, setSosState] = useState({ status: "idle", message: "" });
@@ -35,15 +36,80 @@ const Home = () => {
   const greeting =
     hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
+  // const handleSOS = () => {
+  //   if (privateRooms.length === 0) {
+  //     setSosState({
+  //       status: "error",
+  //       message:
+  //         "Create a private room with your trusted contacts before sending an SOS.",
+  //     });
+  //     return;
+  //   }
+
+  //   if (!navigator.geolocation) {
+  //     setSosState({
+  //       status: "error",
+  //       message: "Location is not supported by this browser.",
+  //     });
+  //     return;
+  //   }
+
+  //   setSosState({ status: "loading", message: "Getting your location…" });
+  //   navigator.geolocation.getCurrentPosition(
+  //     async ({ coords }) => {
+  //       const message = {
+  //         type: "location",
+  //         userId: user?.id,
+  //         lat: coords.latitude,
+  //         lng: coords.longitude,
+  //         timestamp: new Date().toISOString(),
+  //       };
+
+  //       try {
+  //         const response = await Promise.all(
+  //           privateRooms.map((room) =>
+  //             axios.post(
+  //               `${import.meta.env.VITE_API_URL}/sos`,
+  //               { roomId: room._id, message },
+  //               { withCredentials: true },
+  //             ),
+  //           ),
+  //         );
+  //         setSosState({
+  //           status: "success",
+  //           message: `SOS and location sent to ${privateRooms.length} private ${
+  //             privateRooms.length === 1 ? "room" : "rooms"
+  //           }.`,
+  //         });
+  //         // toast.success()
+  //         console.log(response)
+  //       } catch (error) {
+  //         console.error("SOS Error:", error.response?.data || error.message);
+  //         setSosState({
+  //           status: "error",
+  //           message:
+  //             "Your SOS could not be sent. Please try again or contact local emergency services.",
+  //         });
+  //       }
+  //     },
+  //     (error) => {
+  //       console.error("Location Error:", error);
+  //       setSosState({
+  //         status: "error",
+  //         message:
+  //           error.code === error.PERMISSION_DENIED
+  //             ? "Allow location access in your browser settings to send an SOS."
+  //             : "We could not get your location. Check location services and try again.",
+  //       });
+  //     },
+  //     { enableHighAccuracy: true, timeout: 10000 },
+  //   );
+  // };
+
+  const sosInProgress = useRef(false);
+
   const handleSOS = () => {
-    if (privateRooms.length === 0) {
-      setSosState({
-        status: "error",
-        message:
-          "Create a private room with your trusted contacts before sending an SOS.",
-      });
-      return;
-    }
+    if (sosInProgress.current) return;
 
     if (!navigator.geolocation) {
       setSosState({
@@ -53,44 +119,56 @@ const Home = () => {
       return;
     }
 
+    sosInProgress.current = true;
     setSosState({ status: "loading", message: "Getting your location…" });
+
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
-        const message = {
-          type: "location",
-          userId: user?.id,
-          lat: coords.latitude,
-          lng: coords.longitude,
-          timestamp: new Date().toISOString(),
-        };
-
         try {
-          await Promise.all(
-            privateRooms.map((room) =>
-              axios.post(
-                `${import.meta.env.VITE_API_URL}/sos`,
-                { roomId: room._id, message },
-                { withCredentials: true },
-              ),
-            ),
+          const { data } = await axios.post(
+            `${import.meta.env.VITE_API_URL}/sos`,
+            { lat: coords.latitude, lng: coords.longitude },
+            { withCredentials: true, timeout: 15000 },
           );
-          setSosState({
-            status: "success",
-            message: `SOS and location sent to ${privateRooms.length} private ${
-              privateRooms.length === 1 ? "room" : "rooms"
-            }.`,
-          });
+
+          const roomCount = data.roomsNotified ?? 0;
+          const successMessage = `SOS sent to ${roomCount} private ${
+            roomCount === 1 ? "room" : "rooms"
+          }.`;
+
+          setSosState({ status: "success", message: successMessage });
+          toast.success(successMessage);
+
+          // setSosState({
+          //   status: "success",
+          //   message: `SOS sent to ${data.roomsNotified} private ${
+          //     data.roomsNotified === 1 ? "room" : "rooms"
+          //   }.`,
+          // });
+
+          // toast.success(
+          //   `SOS sent to ${data.roomsNotified} private ${
+          //     data.roomsNotified === 1 ? "room" : "rooms"
+          //   }.`,
+          // );
         } catch (error) {
-          console.error("SOS Error:", error.response?.data || error.message);
+          console.error("SOS error:", error.response?.data || error.message);
+          toast.error(
+            error.response?.data?.message ??
+              "Your SOS could not be sent. Please try again.",
+          );
           setSosState({
             status: "error",
             message:
+              error.response?.data?.message ??
               "Your SOS could not be sent. Please try again or contact local emergency services.",
           });
+        } finally {
+          sosInProgress.current = false;
         }
       },
       (error) => {
-        console.error("Location Error:", error);
+        sosInProgress.current = false;
         setSosState({
           status: "error",
           message:
@@ -99,7 +177,7 @@ const Home = () => {
               : "We could not get your location. Check location services and try again.",
         });
       },
-      { enableHighAccuracy: true, timeout: 10000 },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
     );
   };
 

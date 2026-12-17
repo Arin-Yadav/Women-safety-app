@@ -54,14 +54,16 @@ const LandingPage = () => {
           <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="text-center lg:text-left">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-rose-100 bg-white/80 px-4 py-2 text-sm font-medium text-rose-700 shadow-sm">
-                <ShieldCheck className="h-5 w-5" />A little more
-                confidence, wherever you go
+                <ShieldCheck className="h-5 w-5" />A little more confidence,
+                wherever you go
               </div>
 
               <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
                 Safety feels stronger
                 <br className="hidden sm:block" />
-                <span className="text-violet-700 pl-2 md:pl-0">when we stay connected.</span>
+                <span className="text-violet-700 pl-2 md:pl-0">
+                  when we stay connected.
+                </span>
               </h1>
 
               <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg lg:mx-0">
@@ -83,10 +85,6 @@ const LandingPage = () => {
                   Explore features
                 </a>
               </div>
-
-              <p className="mt-5 text-sm text-slate-500">
-                Your trusted people, one tap away.
-              </p>
             </div>
 
             {/* Right Div */}
@@ -96,23 +94,18 @@ const LandingPage = () => {
 
               <div className="relative rounded-4xl border border-white bg-white p-3 shadow-[0_28px_80px_-28px_rgba(70,49,115,0.28)] sm:p-5">
                 <div className="rounded-3xl bg-[#fbf9ff] p-5 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
-                        <ShieldCheck className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-slate-900">
-                          Your safety circle
-                        </p>
-                        <p className="text-sm text-slate-500">
-                          Stay close to your people
-                        </p>
-                      </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
+                      <ShieldCheck className="h-6 w-6" />
                     </div>
-                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                      Your circle
-                    </span>
+                    <div>
+                      <p className="font-semibold text-slate-900">
+                        Your safety circle
+                      </p>
+                      <p className="text-sm text-slate-500">
+                        Stay close to your people
+                      </p>
+                    </div>
                   </div>
 
                   <div className="relative mt-6 flex h-52 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-violet-100 bg-[radial-gradient(ellipse_at_20%_20%,#fff_0%,#f3edff_62%,#ede7fa_100%)] sm:h-60">
@@ -158,7 +151,7 @@ const LandingPage = () => {
                     </div>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-3">
+                  <div className="mt-4 grid sm:grid-cols-2 gap-3">
                     <div className="flex items-center gap-3 rounded-2xl cursor-pointer border border-slate-100 bg-white p-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
                         <BellRing className="h-5 w-5" />
