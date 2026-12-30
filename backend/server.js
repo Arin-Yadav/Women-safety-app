@@ -32,7 +32,7 @@ app.use(cookieParser());
 app.use("/api", authRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/messages", messageRoutes);
-app.use("/api", authMiddleware, sosRoutes);
+app.use("/api/sos", authMiddleware, sosRoutes);
 
 // DB
 await connectDB(); // default - connectDB()

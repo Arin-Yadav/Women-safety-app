@@ -1,12 +1,12 @@
 import express from "express";
 import Message from "../models/messages.models.js";
 import Room from "../models/rooms.models.js";
-import User from "../models/user.js";
-import { sendSosEmail } from "../helpers/sendSosEmail.js";
+// import User from "../models/user.js";
+// import { sendSosEmail } from "../helpers/sendSosEmail.js";
 
 const router = express.Router();
 
-// router.post("/sos", async (req, res) => {
+// router.post("/sos/alert", async (req, res) => {
 //   try {
 //     const { roomId, message } = req.body;
 
@@ -70,7 +70,7 @@ const router = express.Router();
 //   }
 // });
 
-router.post("/sos", async (req, res) => {
+router.post("/alert", async (req, res) => {
   try {
     const { lat, lng } = req.body;
     const userId = req.user.id ?? req.user._id ?? req.user.userId;
@@ -98,16 +98,16 @@ router.post("/sos", async (req, res) => {
     }
 
     const rooms = await Room.find({
-      roomMembers: userId,
+      createdBy: userId,
       roomType: "private",
     }).select("_id");
 
-    // console.log(rooms)
+    // console.log(rooms);
 
     if (rooms.length === 0) {
       return res.status(409).json({
         success: false,
-        message: "Create or join a private room with trusted contacts first.",
+        message: "Create a private group with trusted contacts first.",
       });
     }
 
@@ -120,6 +120,8 @@ router.post("/sos", async (req, res) => {
         lng,
       })),
     );
+
+    // console.log(savedMessages)
 
     return res.status(201).json({
       success: true,
