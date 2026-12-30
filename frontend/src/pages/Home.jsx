@@ -126,7 +126,7 @@ const Home = () => {
       async ({ coords }) => {
         try {
           const { data } = await axios.post(
-            `${import.meta.env.VITE_API_URL}/sos`,
+            `${import.meta.env.VITE_API_URL}/sos/alert`,
             { lat: coords.latitude, lng: coords.longitude },
             { withCredentials: true, timeout: 15000 },
           );
