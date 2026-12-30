@@ -6,6 +6,13 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  // sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+  path: "/",
+};
 
 // Signup
 export async function handleCreateNewUsers(req, res) {
@@ -75,10 +82,8 @@ export async function handleSignin(req, res) {
 
     // cookie
     res.cookie("access-token", token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-      path: "/",
+      ...authCookieOptions,
+      maxAge: 60 * 60 * 1000,
     });
 
     return res.status(200).json({
@@ -104,12 +109,7 @@ export async function handleSignin(req, res) {
 // LOGOUT
 export async function handleLogout(req, res) {
   try {
-    res.clearCookie("access-token", {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-      path: "/",
-    });
+    res.clearCookie("access-token", authCookieOptions);
 
     res.status(200).json({
       message: "Logged out successfully",

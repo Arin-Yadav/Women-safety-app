@@ -124,3 +124,20 @@ Open the local URL printed by Vite (by default, `http://localhost:5173`).
 SOS location messages are saved to the room before email notifications are sent. As a result, a saved location message does not necessarily indicate that email delivery was successful.
 
 To enable email notifications, configure valid SMTP credentials and review the backend logs for any delivery errors. Password reset emails require a valid `RESEND_API_KEY` to be configured.
+
+## Render production deployment
+
+When deploying the frontend as a Render Static Site, add a rewrite rule in the
+site's **Redirects/Rewrites** settings:
+
+| Source | Destination | Action |
+| --- | --- | --- |
+| `/*` | `/index.html` | Rewrite |
+
+This serves the React app for direct requests to client-side routes such as
+`/homepage`, preventing a 404 when the page is refreshed.
+
+On the backend Render service, set `NODE_ENV=production` and set `FRONTEND_URL`
+to the frontend's exact origin (including `https://`). Production auth cookies
+are configured as `Secure` and `SameSite=None` so browsers can send them on
+credentialed cross-origin API requests.
